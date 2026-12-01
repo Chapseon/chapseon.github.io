@@ -4,8 +4,18 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
+import { Noto_Serif_KR } from "next/font/google";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+
+// 첫 화면 의뢰서 제목용 명조체
+const notoSerif = Noto_Serif_KR({
+  weight: ["700", "900"],
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--font-noto-serif",
+});
 
 
 export const metadata: Metadata = {
@@ -55,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning className={notoSerif.variable}>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased relative overflow-x-clip",

@@ -22,6 +22,8 @@ export const DATA = {
   // 맨 위 큰 글씨(좋아하는 게임 대사)와 그 아래 작은 글씨
   heroTitle: "마침내 행복하기를",
   heroSub: "Chapseon / 찹선",
+  // 첫 화면 의뢰서에 들어가는 소개 문장
+  questIntro: "오늘 같이 게임할 사람을 찾고 있어요. 진행 가능한 의뢰 중 하나를 골라 디스코드로 수락해 주세요.",
   // 디스코드·카톡에 링크를 붙였을 때 미리보기에 나오는 문구
   shareDescription: "마침내 행복하기를 · 림버스 컴퍼니, 이터널 리턴, 레인보우 식스 시즈 같이 할 사람 구해요",
   url: "https://chapseon.github.io",
