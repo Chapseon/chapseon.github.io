@@ -1,7 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { QuestHero } from "@/components/quest-hero";
 import ContactSection from "@/components/section/contact-section";
-import GamesSection from "@/components/section/games-section";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -15,13 +14,8 @@ export default function Page() {
         <QuestHero />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-background" />
       </section>
-      <section id="games">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <GamesSection />
-        </BlurFade>
-      </section>
-      <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 16}>
+      <section id="contact" className="scroll-mt-16">
+        <BlurFade delay={BLUR_FADE_DELAY * 3} inView>
           <ContactSection />
         </BlurFade>
       </section>

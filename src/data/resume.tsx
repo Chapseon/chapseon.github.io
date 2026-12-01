@@ -183,6 +183,6 @@ export const DATA = {
     },
   ],
   // 디스코드 아이디를 넣으면 맨 아래 연락 칸에 표시됩니다.
-  discord: "",
+  discord: "chapseon",
   gamesMore: "그 밖의 다른 게임들",
 } as const;

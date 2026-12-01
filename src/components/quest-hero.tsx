@@ -47,7 +47,7 @@ export function QuestHero() {
           return (
             <BlurFade key={game.name} delay={DELAY * (3 + i)}>
               <a
-                href="#games"
+                href="#contact"
                 className={
                   "group flex items-center gap-4 rounded-lg p-3 transition-colors sm:gap-5 " +
                   (main

@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import { DiscordIcon } from "@/components/ui/svgs/brand";
+import { Check, Copy, ExternalLink } from "lucide-react";
+import { DiscordIcon, GithubIcon } from "@/components/ui/svgs/brand";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const discord: string = DATA.discord;
+  const github = DATA.contact.social.GitHub.url;
+  const githubId = github.replace(/^https?:\/\/(www\.)?github\.com\//, "");
 
   const copy = async () => {
     try {
@@ -18,40 +20,50 @@ export default function ContactSection() {
     }
   };
 
+  const row =
+    "flex items-center gap-4 rounded-xl border bg-background/70 px-5 py-4 transition-colors";
+
   return (
-    <div className="border rounded-xl p-10 relative">
-      <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
-        <span className="text-background text-sm font-medium">Contact</span>
-      </div>
-      <div className="absolute inset-0 top-0 left-0 right-0 h-1/2 rounded-xl overflow-hidden">
-        <FlickeringGrid
-          className="h-full w-full"
-          squareSize={2}
-          gridGap={2}
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
-      </div>
-      <div className="relative flex flex-col items-center gap-4 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl break-keep">
-          같이 게임해요
-        </h2>
-        <p className="mx-auto max-w-lg text-muted-foreground text-balance break-keep">
-          위에 있는 게임 중에 같이 할 게임이 있으면 편하게 디스코드로 연락 주세요.
+    <div className="flex flex-col gap-6 rounded-2xl border bg-card/80 p-7 shadow-[0_12px_40px_-12px_rgba(33,31,54,0.18)] backdrop-blur-sm sm:p-9">
+      <div className="flex flex-col gap-2">
+        <span className="text-[13px] font-bold tracking-[0.2em] text-muted-foreground">CONTACT</span>
+        <h2 className="font-serif text-3xl font-black tracking-tight break-keep sm:text-4xl">같이 게임해요</h2>
+        <p className="text-muted-foreground break-keep">
+          같이 할 게임이 있으면 디스코드로 편하게 연락 주세요.
         </p>
+      </div>
+
+      <div className="flex flex-col gap-3">
         {discord ? (
-          <button
-            type="button"
-            onClick={copy}
-            className="inline-flex items-center gap-2 rounded-xl border bg-background px-5 h-11 font-medium hover:bg-muted transition-colors cursor-pointer"
-          >
-            <DiscordIcon className="size-5" />
-            <span>{discord}</span>
-            <span className="text-xs text-muted-foreground">{copied ? "복사됨" : "클릭해서 복사"}</span>
+          <button type="button" onClick={copy} className={row + " cursor-pointer text-left hover:bg-muted"}>
+            <DiscordIcon className="size-7 shrink-0" />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <span className="text-xs text-muted-foreground">Discord</span>
+              <span className="truncate font-semibold">{discord}</span>
+            </div>
+            <span className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
+              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+              {copied ? "복사됨" : "아이디 복사"}
+            </span>
           </button>
         ) : null}
+
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={row + " hover:bg-muted"}
+        >
+          <GithubIcon className="size-7 shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <span className="text-xs text-muted-foreground">GitHub</span>
+            <span className="truncate font-semibold">{githubId}</span>
+          </div>
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ExternalLink className="size-4" />
+            방문하기
+          </span>
+        </a>
       </div>
     </div>
   );
